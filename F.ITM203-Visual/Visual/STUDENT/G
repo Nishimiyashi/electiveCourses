@@ -1,0 +1,300 @@
+import org.jgrapht.Graph;
+import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
+import org.jgrapht.graph.DefaultDirectedWeightedGraph;
+import org.jgrapht.graph.DefaultWeightedEdge;
+import org.jgrapht.graph.builder.GraphTypeBuilder;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.List;
+
+public class GraphAlgorithmsGUI extends JFrame {
+
+    private final Graph<String, DefaultWeightedEdge> graph;
+
+    public GraphAlgorithmsGUI() {
+        // Create a weighted directed graph
+        graph = GraphTypeBuilder
+                .<String, DefaultWeightedEdge>directed()
+                .allowingMultipleEdges(false)
+                .allowingSelfLoops(false)
+                .edgeClass(DefaultWeightedEdge.class)
+                .weighted(true)
+                .buildGraph();
+
+        // Add vertices and edges
+        graph.addVertex("A");
+        graph.addVertex("B");
+        graph.addVertex("C");
+        graph.addVertex("D");
+        graph.addVertex("E");
+
+        DefaultWeightedEdge edge1 = graph.addEdge("A", "B");
+        DefaultWeightedEdge edge2 = graph.addEdge("B", "C");
+        DefaultWeightedEdge edge3 = graph.addEdge("C", "D");
+        DefaultWeightedEdge edge4 = graph.addEdge("D", "E");
+        DefaultWeightedEdge edge5 = graph.addEdge("A", "E");
+
+        graph.setEdgeWeight(edge1, 2);
+        graph.setEdgeWeight(edge2, 1);
+        graph.setEdgeWeight(edge3, 3);
+        graph.setEdgeWeight(edge4, 2);
+        graph.setEdgeWeight(edge5, 4);
+
+        // UI setup
+        setSize(500, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout());
+
+        JTextArea outputArea = new JTextArea();
+        outputArea.setEditable(false);
+        panel.add(new JScrollPane(outputArea), BorderLayout.CENTER);
+
+        JButton dijkstraButton = new JButton("Run Dijkstra");
+        dijkstraButton.addActionListener(e -> {
+            DijkstraShortestPath<String, DefaultWeightedEdge> dijkstra =
+                    new DijkstraShortestPath<>(graph);
+            List<String> shortestPath = dijkstra.getPath("A", "E").getVertexList();
+            outputArea.setText("Dijkstra Shortest Path: " + shortestPath);
+        });
+
+        panel.add(dijkstraButton, BorderLayout.SOUTH);
+
+        getContentPane().add(panel);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            GraphAlgorithmsGUI gui = new GraphAlgorithmsGUI();
+            gui.setVisible(true);
+        });
+    }
+}
+import org.jgrapht.Graph;
+import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
+import org.jgrapht.graph.DefaultDirectedWeightedGraph;
+import org.jgrapht.graph.DefaultWeightedEdge;
+import org.jgrapht.graph.builder.GraphTypeBuilder;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.List;
+
+public class GraphAlgorithmsGUI extends JFrame {
+
+    private final Graph<String, DefaultWeightedEdge> graph;
+
+    public GraphAlgorithmsGUI() {
+        // Create a weighted directed graph
+        graph = GraphTypeBuilder
+                .<String, DefaultWeightedEdge>directed()
+                .allowingMultipleEdges(false)
+                .allowingSelfLoops(false)
+                .edgeClass(DefaultWeightedEdge.class)
+                .weighted(true)
+                .buildGraph();
+
+        // Add vertices and edges
+        graph.addVertex("A");
+        graph.addVertex("B");
+        graph.addVertex("C");
+        graph.addVertex("D");
+        graph.addVertex("E");
+
+        DefaultWeightedEdge edge1 = graph.addEdge("A", "B");
+        DefaultWeightedEdge edge2 = graph.addEdge("B", "C");
+        DefaultWeightedEdge edge3 = graph.addEdge("C", "D");
+        DefaultWeightedEdge edge4 = graph.addEdge("D", "E");
+        DefaultWeightedEdge edge5 = graph.addEdge("A", "E");
+
+        graph.setEdgeWeight(edge1, 2);
+        graph.setEdgeWeight(edge2, 1);
+        graph.setEdgeWeight(edge3, 3);
+        graph.setEdgeWeight(edge4, 2);
+        graph.setEdgeWeight(edge5, 4);
+
+        // UI setup
+        setSize(500, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout());
+
+        JTextArea outputArea = new JTextArea();
+        outputArea.setEditable(false);
+        panel.add(new JScrollPane(outputArea), BorderLayout.CENTER);
+
+        JButton dijkstraButton = new JButton("Run Dijkstra");
+        dijkstraButton.addActionListener(e -> {
+            DijkstraShortestPath<String, DefaultWeightedEdge> dijkstra =
+                    new DijkstraShortestPath<>(graph);
+            List<String> shortestPath = dijkstra.getPath("A", "E").getVertexList();
+            outputArea.setText("Dijkstra Shortest Path: " + shortestPath);
+        });
+
+        panel.add(dijkstraButton, BorderLayout.SOUTH);
+
+        getContentPane().add(panel);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            GraphAlgorithmsGUI gui = new GraphAlgorithmsGUI();
+            gui.setVisible(true);
+        });
+    }
+}
+import org.jgrapht.Graph;
+import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
+import org.jgrapht.graph.DefaultDirectedWeightedGraph;
+import org.jgrapht.graph.DefaultWeightedEdge;
+import org.jgrapht.graph.builder.GraphTypeBuilder;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.List;
+
+public class GraphAlgorithmsGUI extends JFrame {
+
+    private final Graph<String, DefaultWeightedEdge> graph;
+
+    public GraphAlgorithmsGUI() {
+        // Create a weighted directed graph
+        graph = GraphTypeBuilder
+                .<String, DefaultWeightedEdge>directed()
+                .allowingMultipleEdges(false)
+                .allowingSelfLoops(false)
+                .edgeClass(DefaultWeightedEdge.class)
+                .weighted(true)
+                .buildGraph();
+
+        // Add vertices and edges
+        graph.addVertex("A");
+        graph.addVertex("B");
+        graph.addVertex("C");
+        graph.addVertex("D");
+        graph.addVertex("E");
+
+        DefaultWeightedEdge edge1 = graph.addEdge("A", "B");
+        DefaultWeightedEdge edge2 = graph.addEdge("B", "C");
+        DefaultWeightedEdge edge3 = graph.addEdge("C", "D");
+        DefaultWeightedEdge edge4 = graph.addEdge("D", "E");
+        DefaultWeightedEdge edge5 = graph.addEdge("A", "E");
+
+        graph.setEdgeWeight(edge1, 2);
+        graph.setEdgeWeight(edge2, 1);
+        graph.setEdgeWeight(edge3, 3);
+        graph.setEdgeWeight(edge4, 2);
+        graph.setEdgeWeight(edge5, 4);
+
+        // UI setup
+        setSize(500, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout());
+
+        JTextArea outputArea = new JTextArea();
+        outputArea.setEditable(false);
+        panel.add(new JScrollPane(outputArea), BorderLayout.CENTER);
+
+        JButton dijkstraButton = new JButton("Run Dijkstra");
+        dijkstraButton.addActionListener(e -> {
+            DijkstraShortestPath<String, DefaultWeightedEdge> dijkstra =
+                    new DijkstraShortestPath<>(graph);
+            List<String> shortestPath = dijkstra.getPath("A", "E").getVertexList();
+            outputArea.setText("Dijkstra Shortest Path: " + shortestPath);
+        });
+
+        panel.add(dijkstraButton, BorderLayout.SOUTH);
+
+        getContentPane().add(panel);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            GraphAlgorithmsGUI gui = new GraphAlgorithmsGUI();
+            gui.setVisible(true);
+        });
+    }
+}
+import org.jgrapht.Graph;
+import org.jgrapht.alg.shortestpath.DijkstraShortestPath;
+import org.jgrapht.graph.DefaultDirectedWeightedGraph;
+import org.jgrapht.graph.DefaultWeightedEdge;
+import org.jgrapht.graph.builder.GraphTypeBuilder;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.List;
+
+public class GraphAlgorithmsGUI extends JFrame {
+
+    private final Graph<String, DefaultWeightedEdge> graph;
+
+    public GraphAlgorithmsGUI() {
+        // Create a weighted directed graph
+        graph = GraphTypeBuilder
+                .<String, DefaultWeightedEdge>directed()
+                .allowingMultipleEdges(false)
+                .allowingSelfLoops(false)
+                .edgeClass(DefaultWeightedEdge.class)
+                .weighted(true)
+                .buildGraph();
+
+        // Add vertices and edges
+        graph.addVertex("A");
+        graph.addVertex("B");
+        graph.addVertex("C");
+        graph.addVertex("D");
+        graph.addVertex("E");
+
+        DefaultWeightedEdge edge1 = graph.addEdge("A", "B");
+        DefaultWeightedEdge edge2 = graph.addEdge("B", "C");
+        DefaultWeightedEdge edge3 = graph.addEdge("C", "D");
+        DefaultWeightedEdge edge4 = graph.addEdge("D", "E");
+        DefaultWeightedEdge edge5 = graph.addEdge("A", "E");
+
+        graph.setEdgeWeight(edge1, 2);
+        graph.setEdgeWeight(edge2, 1);
+        graph.setEdgeWeight(edge3, 3);
+        graph.setEdgeWeight(edge4, 2);
+        graph.setEdgeWeight(edge5, 4);
+
+        // UI setup
+        setSize(500, 500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout());
+
+        JTextArea outputArea = new JTextArea();
+        outputArea.setEditable(false);
+        panel.add(new JScrollPane(outputArea), BorderLayout.CENTER);
+
+        JButton dijkstraButton = new JButton("Run Dijkstra");
+        dijkstraButton.addActionListener(e -> {
+            DijkstraShortestPath<String, DefaultWeightedEdge> dijkstra =
+                    new DijkstraShortestPath<>(graph);
+            List<String> shortestPath = dijkstra.getPath("A", "E").getVertexList();
+            outputArea.setText("Dijkstra Shortest Path: " + shortestPath);
+        });
+
+        panel.add(dijkstraButton, BorderLayout.SOUTH);
+
+        getContentPane().add(panel);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            GraphAlgorithmsGUI gui = new GraphAlgorithmsGUI();
+            gui.setVisible(true);
+        });
+    }
+}
